@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 5-Minute Decision Bottleneck Audit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .business-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .credentials {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #f0f9ff, #faf5ff);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ec4899;
+        }
+
+        .intro h3 {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .quiz-container {
+            margin-bottom: 30px;
+        }
+
+        .question {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            border-color: #ec4899;
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: #f3f4f6;
+        }
+
+        .option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ec4899;
+        }
+
+        .option label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .score-optimized {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .score-constraint {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+            color: white;
+        }
+
+        .score-critical {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #f0f9ff, #faf5ff);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #8b5cf6;
+        }
+
+        .recommendation h3 {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .action-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .action-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .action-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .cta h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .cta-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 15px 30px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: white;
+            color: #8b5cf6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="business-name">ARUKAH PROJECT MANAGEMENT CONSULTING</div>
+            <h1>The 5-Minute Decision Bottleneck Audit</h1>
+            <p>For High-Performance Leaders Who Want to Scale Without Becoming the Constraint</p>
+            <div class="credentials">
+                PMP, PSM I | 10+ Years | $5M+ Project Experience
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <h3>How This Audit Works:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Answer 8 quick yes/no questions (2 minutes)</li>
+                    <li>Get your personalized score and category (1 minute)</li>
+                    <li>Receive custom recommendations (2 minutes)</li>
+                    <li>Implement your first quick win today</li>
+                </ul>
+                <p style="margin-top: 15px; font-weight: 600; background: linear-gradient(135deg, #ec4899, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    This audit will reveal exactly where your decision-making is limiting growth.
+                </p>
+            </div>
+
+            <div class="quiz-container">
+                <form id="auditForm">
+                    <div class="question">
+                        <div class="question-text">1. Decisions requiring my approval often take 48+ hours</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q1_yes" name="q1" value="yes">
+                                <label for="q1_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q1_no" name="q1" value="no">
+                                <label for="q1_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">2. Team members regularly ask permission for routine matters</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q2_yes" name="q2" value="yes">
+                                <label for="q2_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q2_no" name="q2" value="no">
+                                <label for="q2_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">3. I spend 3+ hours daily on operational decisions</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q3_yes" name="q3" value="yes">
+                                <label for="q3_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q3_no" name="q3" value="no">
+                                <label for="q3_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">4. We've missed opportunities due to slow decision-making</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q4_yes" name="q4" value="yes">
+                                <label for="q4_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q4_no" name="q4" value="no">
+                                <label for="q4_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">5. My team hesitates to make decisions without me</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q5_yes" name="q5" value="yes">
+                                <label for="q5_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q5_no" name="q5" value="no">
+                                <label for="q5_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">6. Important decisions get delayed waiting for my input</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q6_yes" name="q6" value="yes">
+                                <label for="q6_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q6_no" name="q6" value="no">
+                                <label for="q6_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">7. I'm involved in decisions I wish I could delegate</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q7_yes" name="q7" value="yes">
+                                <label for="q7_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q7_no" name="q7" value="no">
+                                <label for="q7_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-text">8. Our decision-making doesn't scale with company growth</div>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="q8_yes" name="q8" value="yes">
+                                <label for="q8_yes">YES</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="q8_no" name="q8" value="no">
+                                <label for="q8_no">NO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="calculate-btn" onclick="calculateScore()">
+                        Calculate My Decision Bottleneck Score
+                    </button>
+                </form>
+            </div>
+
+            <div id="results" class="results">
+                <div id="scoreDisplay" class="score-display">
+                    <!-- Score will be displayed here -->
+                </div>
+
+                <div id="recommendations" class="recommendation">
+                    <!-- Recommendations will be displayed here -->
+                </div>
+
+                <!-- Email Results Section -->
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; margin: 30px 0; border: 2px solid rgba(255,255,255,0.3);">
+                    <h4 style="margin-bottom: 15px; font-size: 1.3rem; text-align: center; color: #1f2937;">📧 Email Your Results & Connect</h4>
+                    <p style="font-size: 1rem; margin-bottom: 20px; text-align: center; color: #374151; font-weight: 500;">Get your detailed results sent to your email and join our network of high-performing executives:</p>
+                    
+                    <div style="text-align: left; max-width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <input type="text" id="clientName" placeholder="Your Full Name*" 
+                               style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; width: 100%; margin-bottom: 12px; box-sizing: border-box; font-size: 1rem;">
+                        <input type="email" id="clientEmail" placeholder="Email Address*" 
+                               style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; width: 100%; margin-bottom: 12px; box-sizing: border-box; font-size: 1rem;">
+                        <input type="text" id="clientCompany" placeholder="Company Name*" 
+                               style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; width: 100%; margin-bottom: 12px; box-sizing: border-box; font-size: 1rem;">
+                        <select id="clientIndustry" required
+                                style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; width: 100%; margin-bottom: 12px; box-sizing: border-box; background: white; font-size: 1rem;">
+                            <option value="">Select Your Industry*</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Financial Services">Financial Services</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Retail/E-commerce">Retail/E-commerce</option>
+                            <option value="Professional Services">Professional Services</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Education">Education</option>
+                            <option value="Non-Profit">Non-Profit</option>
+                            <option value="Government">Government</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="tel" id="clientPhone" placeholder="Phone Number (Optional)" 
+                               style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; width: 100%; margin-bottom: 15px; box-sizing: border-box; font-size: 1rem;">
+                        
+                        <button onclick="emailResults()" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); color: white; border: none; padding: 15px 25px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">
+                            📧 Email My Results Now
+                        </button>
+                        
+                        <button onclick="shareOnLinkedIn()" style="background: #0077b5; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1rem; font-weight: 500;">
+                            Share on LinkedIn
+                        </button>
+                    </div>
+                    
+                    <p style="font-size: 0.85rem; margin-top: 15px; opacity: 0.8; text-align: center; color: #6b7280;">
+                        * Required fields. Your information helps us understand decision-making trends across industries.
+                    </p>
+                </div>
+
+                <div class="cta">
+                    <h3>Ready to Systematically Scale Your Decision-Making?</h3>
+                    <p>If you scored 3+ on this audit, your decision bottlenecks are costing you growth opportunities every day.</p>
+                    <p><strong>Executive Strategic Retainer (Monthly) includes:</strong></p>
+                    <ul style="text-align: left; margin: 15px 0; max-width: 400px; margin-left: auto; margin-right: auto;">
+                        <li>Custom delegation frameworks for your business</li>
+                        <li>Monthly optimization sessions</li>
+                        <li>Quarterly decision effectiveness reviews</li>
+                        <li>Ongoing strategic guidance as you scale</li>
+                    </ul>
+                    <a href="https://stan.store/arukah_pm_consulting" target="_blank" class="cta-btn">Book Your Discovery Call</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            // Clear any previous error messages
+            const existingError = document.getElementById('errorMessage');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // Clear any previous highlighting
+            const questions = document.getElementsByClassName('question');
+            for (let i = 0; i < questions.length; i++) {
+                questions[i].style.border = '2px solid #e5e7eb';
+                questions[i].style.backgroundColor = '#fff';
+            }
+            
+            const form = document.getElementById('auditForm');
+            const formData = new FormData(form);
+            let score = 0;
+            let missingQuestions = [];
+            
+            // Check each question
+            for (let i = 1; i <= 8; i++) {
+                const answer = formData.get('q' + i);
+                if (!answer) {
+                    missingQuestions.push(i);
+                    // Highlight the missing question
+                    const questionDiv = questions[i - 1]; // Array is 0-indexed
+                    if (questionDiv) {
+                        questionDiv.style.border = '3px solid #ef4444';
+                        questionDiv.style.backgroundColor = '#fef2f2';
+                    }
+                } else if (answer === 'yes') {
+                    score++;
+                }
+            }
+            
+            // If there are missing questions, show error message
+            if (missingQuestions.length > 0) {
+                const errorDiv = document.createElement('div');
+                errorDiv.id = 'errorMessage';
+                errorDiv.style.cssText = 'background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; color: #dc2626; font-weight: 600;';
+                
+                const questionList = missingQuestions.length === 1 ? 
+                    'Question ' + missingQuestions[0] : 
+                    'Questions ' + missingQuestions.join(', ');
+                
+                errorDiv.innerHTML = '⚠️ <strong>Please answer all questions!</strong><br><br>' + 
+                    questionList + (missingQuestions.length === 1 ? ' is' : ' are') + 
+                    ' highlighted in red above.<br><br>' +
+                    '<small>Scroll up to see the highlighted question' + (missingQuestions.length > 1 ? 's' : '') + ' and make your selection.</small>';
+                
+                const button = document.querySelector('.calculate-btn');
+                button.parentNode.insertBefore(errorDiv, button);
+                
+                // Scroll to first missing question
+                if (questions[missingQuestions[0] - 1]) {
+                    questions[missingQuestions[0] - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                return;
+            }
+            
+            displayResults(score);
+        }
+        
+        function displayResults(score) {
+            const resultsDiv = document.getElementById('results');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const recommendations = document.getElementById('recommendations');
+            
+            let category, className, recommendationText;
+            
+            if (score <= 2) {
+                category = 'OPTIMIZED DELEGATOR';
+                className = 'score-optimized';
+                recommendationText = '<h3>🟢 SCORE ' + score + '/8: OPTIMIZED DELEGATOR</h3>' +
+                    '<p><strong>Current Status:</strong> Your decision-making processes are working well</p>' +
+                    '<p><strong>Focus Area:</strong> Continuous improvement and scaling</p>' +
+                    '<p><strong>Priority:</strong> Document systems for future growth</p>' +
+                    '<h4>Your Action Plan:</h4>' +
+                    '<ul class="action-list">' +
+                    '<li>Document your current delegation processes</li>' +
+                    '<li>Create training materials for new hires</li>' +
+                    '<li>Focus on strategic decision-making optimization</li>' +
+                    '<li>Consider executive coaching for advanced techniques</li>' +
+                    '</ul>' +
+                    '<h4>🛠️ Immediate Solutions You Can Implement:</h4>' +
+                    '<div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">' +
+                    '<p><strong>This Week:</strong> Create a "Decision Authority Cheat Sheet" - one page showing what decisions each team member can make independently.</p>' +
+                    '<p><strong>This Month:</strong> Implement "Decision Reviews" - monthly meetings where you analyze what decisions were made and optimize the process.</p>' +
+                    '<p><strong>Advanced Strategy:</strong> Set up "Decision Escalation Triggers" - clear criteria for when decisions should come to you vs. be handled by the team.</p>' +
+                    '</div>' +
+                    '<p><strong>Next Step:</strong> Schedule a strategic optimization review to ensure your systems scale with growth.</p>';
+            } else if (score <= 5) {
+                category = 'GROWTH CONSTRAINT';
+                className = 'score-constraint';
+                recommendationText = '<h3>🟡 SCORE ' + score + '/8: GROWTH CONSTRAINT</h3>' +
+                    '<p><strong>Current Status:</strong> Bottlenecks are slowing your growth</p>' +
+                    '<p><strong>Focus Area:</strong> Systematic delegation implementation</p>' +
+                    '<p><strong>Priority:</strong> Create clear authority matrices</p>' +
+                    '<h4>Your Action Plan:</h4>' +
+                    '<ul class="action-list">' +
+                    '<li>Implement clear decision authority matrix</li>' +
+                    '<li>Train team on independent decision-making</li>' +
+                    '<li>Create escalation protocols for edge cases</li>' +
+                    '<li>Schedule weekly delegation progress reviews</li>' +
+                    '</ul>' +
+                    '<h4>🛠️ Immediate Solutions You Can Implement:</h4>' +
+                    '<div style="background: #fffbeb; padding: 15px; border-radius: 8px; margin: 15px 0;">' +
+                    '<p><strong>Today:</strong> List 5 decisions you made this week. Ask yourself: "Could someone else have made this with clear guidelines?"</p>' +
+                    '<p><strong>This Week:</strong> Implement the "48-Hour Rule" - if a decision can wait 48 hours, delegate it to the person closest to the information.</p>' +
+                    '<p><strong>This Month:</strong> Create "Decision Boundaries" for each team member: Budget limits ($X), hiring authority (Y level), customer decisions (Z scope).</p>' +
+                    '<p><strong>Emergency Protocol:</strong> Set up a "Fast Track" system for urgent decisions - clear criteria and immediate escalation path.</p>' +
+                    '</div>' +
+                    '<p><strong>Next Step:</strong> 30-day delegation system overhaul needed immediately.</p>';
+            } else {
+                category = 'CRITICAL BOTTLENECK';
+                className = 'score-critical';
+                recommendationText = '<h3>🔴 SCORE ' + score + '/8: CRITICAL BOTTLENECK</h3>' +
+                    '<p><strong>Current Status:</strong> Urgent intervention required</p>' +
+                    '<p><strong>Focus Area:</strong> Immediate delegation protocols</p>' +
+                    '<p><strong>Priority:</strong> Emergency decision authority transfer</p>' +
+                    '<h4>Your Action Plan:</h4>' +
+                    '<ul class="action-list">' +
+                    '<li>Immediate delegation system overhaul required</li>' +
+                    '<li>Define emergency decision protocols this week</li>' +
+                    '<li>Empower team with clear authority levels</li>' +
+                    '<li>Create accountability for autonomous decisions</li>' +
+                    '</ul>' +
+                    '<h4>🚨 URGENT Solutions - Start Immediately:</h4>' +
+                    '<div style="background: #fef2f2; padding: 15px; border-radius: 8px; margin: 15px 0;">' +
+                    '<p><strong>RIGHT NOW:</strong> Send this message to your team: "For the next 2 weeks, if a decision costs less than $[X] and doesn\'t affect [Y critical areas], make the decision and inform me after."</p>' +
+                    '<p><strong>Today:</strong> Block 2 hours on your calendar labeled "Strategic Work Only" - no operational decisions allowed.</p>' +
+                    '<p><strong>This Week:</strong> Implement "Decision Office Hours" - specific times when team can bring decisions, outside of these hours they must decide independently.</p>' +
+                    '<p><strong>Emergency Triage:</strong> Create 3 categories: 1) Team decides independently, 2) Team decides with 24hr notification, 3) Requires your approval. Assign current decisions to these buckets.</p>' +
+                    '<p><strong>Quick Win:</strong> Identify your 3 most trusted team members and give them "Deputy Decision Authority" for their areas immediately.</p>' +
+                    '</div>' +
+                    '<p><strong>Next Step:</strong> Strategic consultation needed as soon as possible. Your business growth depends on solving this now.</p>';
+            }
+            
+            scoreDisplay.className = 'score-display ' + className;
+            scoreDisplay.innerHTML = 'Your Score: ' + score + '/8<br>' + category;
+            recommendations.innerHTML = recommendationText;
+            
+            // Store results globally for email functionality and LinkedIn sharing
+            window.auditResults = {
+                score: score,
+                category: category,
+                recommendations: recommendationText
+            };
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function emailResults() {
+            const clientName = document.getElementById('clientName').value;
+            const clientEmail = document.getElementById('clientEmail').value;
+            const clientCompany = document.getElementById('clientCompany').value;
+            const clientIndustry = document.getElementById('clientIndustry').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            
+            if (!clientName || !clientEmail || !clientCompany || !clientIndustry || !clientEmail.includes('@')) {
+                alert('Please fill in all required fields (Name, Email, Company, and Industry) to receive your results.');
+                return;
+            }
+            
+            if (!window.auditResults) {
+                alert('Please complete the audit first.');
+                return;
+            }
+            
+            const results = window.auditResults;
+            
+            // Email to client - simple results delivery
+            const clientSubject = 'Your Decision Bottleneck Audit Results - Arukah Project Management Consulting';
+            const clientBody = 'Hi ' + clientName + ',\n\nThank you for completing the Decision Bottleneck Audit. Here are your results:\n\nSCORE: ' + results.score + '/8 - ' + results.category + '\n\n' + results.recommendations.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ') + '\n\nIf you\'d like to discuss how to implement these strategies for ' + clientCompany + ', I\'m here to help.\n\nBook your Discovery Call: https://stan.store/arukah_pm_consulting\n\nBest regards,\nArukah Project Management Consulting\nPMP, PSM I | 10+ Years | $5M+ Project Experience';
+
+            // MAIN NOTIFICATION: Lead capture notification to you
+            const businessSubject = '🎯 New Audit Lead: ' + clientName + ' from ' + clientCompany + ' (' + clientIndustry + ')';
+            const businessBody = 'NEW DECISION BOTTLENECK AUDIT COMPLETION:\n\nLEAD DETAILS:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n👤 Name: ' + clientName + '\n🏢 Company: ' + clientCompany + '\n🏭 Industry: ' + clientIndustry + '\n📧 Email: ' + clientEmail + '\n📱 Phone: ' + (clientPhone || 'Not provided') + '\n⏰ Completed: ' + new Date().toLocaleString() + '\n\nAUDIT RESULTS:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📊 Score: ' + results.score + '/8\n🎯 Category: ' + results.category + '\n\nLEAD QUALITY:\n' + (results.score >= 6 ? '🔴 HOT LEAD - Critical decision bottlenecks (High urgency!)' : results.score >= 3 ? '🟡 WARM LEAD - Growth constraints (Good prospect)' : '🟢 COLD LEAD - Optimized systems (Nurture opportunity)') + '\n\nINDUSTRY INSIGHTS:\n- Industry: ' + clientIndustry + '\n- Decision Profile: ' + results.category + '\n- Pain Level: ' + (results.score >= 6 ? 'URGENT' : results.score >= 3 ? 'MODERATE' : 'LOW') + '\n\nNEXT ACTIONS:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' + (results.score >= 6 ? '🚨 IMMEDIATE: Contact within 24 hours - they need help now!' : results.score >= 3 ? '⏰ FOLLOW UP: Reach out within 48 hours - ready for solutions' : '📋 NURTURE: Add to monthly follow-up sequence') + '\n\nSUGGESTED OUTREACH:\n"Hi ' + clientName + ', I saw you completed our Decision Bottleneck Audit for ' + clientCompany + '. Your ' + clientIndustry + ' company scored ' + results.score + '/8, which suggests [specific pain point]. I\'ve worked with other ' + clientIndustry + ' companies facing similar challenges. Would you be open to a brief conversation about what I\'m seeing?"\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nLead Source: Decision Bottleneck Audit Tool\nAdd to CRM: High priority for ' + (results.score >= 3 ? 'immediate' : 'weekly') + ' follow-up\n\nArukah PM Lead Notification System';
+
+            // Create mailto links
+            const clientMailto = 'mailto:' + clientEmail + '?subject=' + encodeURIComponent(clientSubject) + '&body=' + encodeURIComponent(clientBody);
+            const businessMailto = 'mailto:arukahpm@gmail.com?subject=' + encodeURIComponent(businessSubject) + '&body=' + encodeURIComponent(businessBody);
+            
+            // Open both email drafts
+            window.open(clientMailto);
+            setTimeout(function() {
+                window.open(businessMailto);
+            }, 1000);
+            
+            alert('Results emailed to ' + clientName + '! You\'ll also receive a lead notification at arukahpm@gmail.com');
+        }
+        
+        function shareOnLinkedIn() {
+            if (!window.auditResults) {
+                alert('Please complete the audit first.');
+                return;
+            }
+            
+            const results = window.auditResults;
+            const shareText = 'I just completed the Decision Bottleneck Audit by Arukah Project Management Consulting and scored ' + results.score + '/8 (' + results.category + '). \n\n' + (results.score >= 6 ? 'Turns out I\'m creating some serious bottlenecks in my organization! Time to systematically delegate.' : results.score >= 3 ? 'Some clear opportunities to optimize my decision-making processes.' : 'Good news - my delegation systems are working well!') + '\n\nIf you\'re a leader scaling a business, this 5-minute audit is eye-opening: [ADD YOUR AUDIT URL HERE]\n\n#Leadership #Delegation #BusinessGrowth #ScaleUp';
+
+            const linkedInUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href) + '&title=' + encodeURIComponent('Decision Bottleneck Audit Results') + '&summary=' + encodeURIComponent(shareText);
+            
+            window.open(linkedInUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
